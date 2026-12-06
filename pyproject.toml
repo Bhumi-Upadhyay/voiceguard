@@ -1,0 +1,13 @@
+[project]
+name = "voiceguard"
+version = "1.0.0"
+description = "Deterministic, fail-closed audit engine for autonomous voice-agent calls"
+requires-python = ">=3.10"
+dependencies = []                       # runtime uses the Python standard library only
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4"]                 # pinned; used only by `make test`
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
