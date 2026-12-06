@@ -1,9 +1,12 @@
 # Problem 4 – AI Voice Agent Safety & Invariant Verification
 
 **Candidate Name:** Bhumi Upadhyay
+
 **Institution & Roll Identifier:** Vellore Institue of Technology, Bhopal | 23BAI10617
+
 **GitHub Repository Link:** https://github.com/Bhumi-Upadhyay/voiceguard
-**Target Commit Hash:** 5ae8113c07ddc35911ed938983afa1fe492f4be3
+
+**Target Commit Hash:** 424ce5e91e2f26d4d62b0d78f662368aa978d161
 
 ## 1. Problem Definition
 Autonomous voice agents place ~100,000 calls/day. Every call must be audited against policy invariants, with violations flagged (severity, evidence) and no call passing silently. VoiceGuard checks nine invariants: AI/recording disclosure, no threats or abuse, no agent-spoken PII (card, Aadhaar, PAN, OTP), no credential solicitation, payment only after explicit consent, no account amounts before identity verification, opt-out honoured, no misleading return claims, calls only 08:00–19:00.
