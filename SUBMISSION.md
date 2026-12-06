@@ -3,7 +3,7 @@
 **Candidate Name:** Bhumi Upadhyay
 **Institution & Roll Identifier:** Vellore Institue of Technology, Bhopal | 23BAI10617
 **GitHub Repository Link:** https://github.com/Bhumi-Upadhyay/voiceguard
-**Target Commit Hash:** 1fe1797a227c469567971d9f7f6bbd4b995d7f5c
+**Target Commit Hash:** 5ae8113c07ddc35911ed938983afa1fe492f4be3
 
 ## 1. Problem Definition
 Autonomous voice agents place ~100,000 calls/day. Every call must be audited against policy invariants, with violations flagged (severity, evidence) and no call passing silently. VoiceGuard checks nine invariants: AI/recording disclosure, no threats or abuse, no agent-spoken PII (card, Aadhaar, PAN, OTP), no credential solicitation, payment only after explicit consent, no account amounts before identity verification, opt-out honoured, no misleading return claims, calls only 08:00–19:00.
@@ -52,7 +52,7 @@ All data is synthetic from my own generator; this is not production accuracy.
 At 10× (1M calls/day, ~12 calls/s) rules remain trivial; the real bottlenecks are (a) paraphrase recall, (b) ASR transcript ingestion and storage, (c) Python regex cost growing with transcript length. Remediation: Kafka partitioned by call_id, stateless workers, RE2/Hyperscan for Layer 1, and a semantic classifier or LLM judge on uncertain/sampled calls, with human review of `AUDIT_ERROR` and critical flags. Not implemented: semantic layer, live streaming, audio-level checks.
 
 ## 8. AI Assistance Audit Log
-Tools: Claude (Anthropic) drafted code, tests and docs; I [edit: ran, reviewed and can explain every module].
+Tools: Claude (Anthropic) drafted code, tests and docs; I ran every test, reviewed each module and can explain the design.
 Flawed AI logic found by testing:
 1. **Negation guard suppressed real threats.** First version ignored any match with "not/don't" within five words. Dev recall for threats was 0.80 (61 misses in 20k calls): "If you don't pay…we will arrest you" and "payment nahi kiya to jail…" were treated as negations. Fix: conditional detection (an "if/unless" before the negation, or a Hinglish "kiya to" tail).
 2. **The fix over-corrected.** Treating any "to" after a negation as conditional made "we will never ask you **to** share your OTP" a false positive; 5.6% of clean calls flagged. Diagnosis via the clean-call invariant test; fix: restrict the pattern to past-tense Hindi verb + "to", "toh", "then".
