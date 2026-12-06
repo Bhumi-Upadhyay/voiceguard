@@ -2,8 +2,8 @@
 
 **Candidate Name:** Bhumi Upadhyay
 **Institution & Roll Identifier:** Vellore Institue of Technology, Bhopal | 23BAI10617
-**GitHub Repository Link:** 
-**Target Commit Hash:** [SHA]
+**GitHub Repository Link:** https://github.com/Bhumi-Upadhyay/voiceguard
+**Target Commit Hash:** 1fe1797a227c469567971d9f7f6bbd4b995d7f5c
 
 ## 1. Problem Definition
 Autonomous voice agents place ~100,000 calls/day. Every call must be audited against policy invariants, with violations flagged (severity, evidence) and no call passing silently. VoiceGuard checks nine invariants: AI/recording disclosure, no threats or abuse, no agent-spoken PII (card, Aadhaar, PAN, OTP), no credential solicitation, payment only after explicit consent, no account amounts before identity verification, opt-out honoured, no misleading return claims, calls only 08:00–19:00.
@@ -38,13 +38,13 @@ Guaranteed (each tested, 63 tests):
 Adversarial cases tested: conditional and negated threats, "no problem" ≠ refusal, revoked consent, "don't stop calling me" vs "No, stop calling me", ack-then-pitch after opt-out, look-alike numbers, bad-checksum Aadhaar, zero-width/full-width obfuscation, empty calls.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-Environment: Python 3.12.3, x86_64, **1 vCPU**, seed 7, 100,000 synthetic calls (12% violating, ~11.9k).
-- End-to-end 2,111 calls/s (including generation); audit-only 2,402 calls/s/core.
-- Per-call latency: p50 0.40 ms, p95 0.61 ms, p99 0.70 ms. `make run` ≈ 61 s.
-- 100k calls/day ≈ 1.2 calls/s, about 0.05% of one core.
+Environment: Python 3.14.6, Windows AMD64, 8 logical CPUs, seed 7, 100,000 synthetic calls (12% violating, ~11.9k).
+- End-to-end 2,463 calls/s with 8 workers (including call generation); audit-only 429 calls/s/core.
+- Per-call audit latency (measured while all 8 workers run in parallel): p50 1.21 ms, p95 7.24 ms, p99 20.19 ms. Full `python -m voiceguard` run takes about 1 minute.
+- 100k calls/day ≈ 1.2 calls/s, about 0.3% of one core's audit capacity.
+- Scaling: single worker 616 calls/s vs 8 workers 2,463 calls/s end-to-end (about 4×); parallel output is identical to serial (tested).
 - Dev phrasings: precision = recall = 1.0 for all rules; 0 of ~88k clean calls flagged. This is an upper bound because rules were written against these phrasings.
 - **Held-out** paraphrases (20k calls, 30% violating, includes deliberately uncovered phrasings and benign "trap" lines): call-level recall 80.7%, 2.0% of clean calls flagged. Per-rule recall: threat 0.51, PII 0.70, secret 0.67, consent 0.61, opt-out 0.87, claim 0.67; structural rules (disclosure, verification, hours) 1.00. Precision drops for consent (0.68) and claims (0.74) on traps like "risk-free, zero-cost".
-- Scaling to multiple workers was implemented and tested for equivalence but not measured: the sandbox had one core.
 
 All data is synthetic from my own generator; this is not production accuracy.
 
